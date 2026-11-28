@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מתמטיקה מבפנים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Frank+Ruhl+Libre:wght@300;400&display=swap">
+<style>
+/* קומפוזיציה: כפולת מגזין. המוצג (1.618) מימין, תווית הקיר (1) משמאל. לבן, אוויר, דיו רך, וצבע אחד לכל מושג. */
+:root{
+  --bg:#ffffff; --paper:#f6f6f4; --line:#e4e4e0; --g3:#9a9a94; --g2:#6b6b66; --ink:#2E2E2B; --sel:#33332f;
+  --marker:#fff1a8; --shadow:0 1px 2px rgba(30,30,28,.10),0 2px 8px rgba(30,30,28,.06);
+  --c-fn:#4F6D8A; --c-slope:#2F8173; --c-area:#62823A; --c-pct:#A8741F; --c-exp:#B0513A; --c-prob:#6E56A0;
+  --serif:"Frank Ruhl Libre","David",Georgia,serif; --sans:"Assistant","Segoe UI",Arial,sans-serif;
+  --accent:var(--c-fn);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b1b1a; --paper:#242423; --line:#3a3a37; --g3:#85857f; --g2:#a9a9a2; --ink:#e9e9e4; --sel:#d8d8d2;
+  --marker:#5a5220; --shadow:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);
+  --c-fn:#86a5c4; --c-slope:#62b5a5; --c-area:#9dbb72; --c-pct:#d7a554; --c-exp:#df8b73; --c-prob:#a891d6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1b1a; --paper:#242423; --line:#3a3a37; --g3:#85857f; --g2:#a9a9a2; --ink:#e9e9e4; --sel:#d8d8d2;
+  --marker:#5a5220; --shadow:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3);
+  --c-fn:#86a5c4; --c-slope:#62b5a5; --c-area:#9dbb72; --c-pct:#d7a554; --c-exp:#df8b73; --c-prob:#a891d6; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);font-size:16px;line-height:1.55;direction:rtl;font-weight:400}
+b,strong{font-weight:600}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+/* סרגל עליון */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.logo{width:38px;height:38px;flex:none;border:0;background:var(--paper);box-shadow:var(--shadow);border-radius:3px;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.logo:hover{transform:translateY(-1px)}
+.appname{font-family:var(--serif);font-weight:300;font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;padding:4px 2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:var(--paper);box-shadow:var(--shadow);border-radius:3px;padding:6px 12px;font:inherit;font-size:15px;color:var(--g2);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab svg{width:16px;height:16px;flex:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="true"]{background:var(--sel);color:var(--bg)}
+.tab .dot{width:8px;height:8px;border-radius:50%;flex:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* כריכה */
+#cover{position:relative;min-height:calc(100svh - 60px);display:grid;place-items:center;overflow:hidden}
+#coverArt{position:absolute;inset:0;width:100%;height:100%}
+.coverText{position:relative;text-align:center;padding:40px 16px;max-width:860px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--g2);font-weight:600}
+.coverText h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,7vw,68px);line-height:1.05;margin:10px 0 18px;text-wrap:balance}
+.poem{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);line-height:1.5;margin:0 0 20px;min-height:2.6em;transition:opacity .6s}
+.poem small{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.1em;font-weight:600;margin-top:6px;color:var(--poemc,var(--g2))}
+.coverText{background:radial-gradient(closest-side,var(--bg) 60%,transparent)}
+.haiku{font-family:var(--serif);font-size:20px;line-height:1.7;color:var(--g2);margin:0 0 22px}
+.vision{font-size:18px;margin:0 0 26px;text-wrap:balance}
+.vision mark{background:var(--marker);color:inherit;padding:0 3px}
+.btn{border:0;background:var(--sel);color:var(--bg);box-shadow:var(--shadow);border-radius:3px;padding:10px 22px;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--paper);color:var(--ink);font-weight:400}
+.btn:hover{transform:translateY(-1px)}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* פתיחה */
+#intro .wrap{padding-block:34px 50px;display:grid;grid-template-columns:1fr 1.618fr;gap:40px;align-items:start}
+#intro h2{font-family:var(--serif);font-weight:300;font-size:42px;line-height:1.1;margin:6px 0 16px;text-wrap:balance}
+#intro p{margin:0 0 12px;max-width:60ch}
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps .n{font-family:var(--serif);font-size:24px;color:var(--g3);line-height:1}
+.mapbox{background:var(--paper);border-radius:4px;padding:16px}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox .cap{font-size:14px;color:var(--g2);margin-top:6px}
+.node{cursor:pointer}
+.node:hover rect{filter:brightness(1.06)}
+/* מוצג */
+.exhibit .wrap{padding-block:22px 40px;display:grid;grid-template-columns:1.618fr 1fr;gap:28px;align-items:start}
+.stage{min-width:0}
+.ex-head{margin-bottom:12px}
+.ex-head .eyebrow{color:var(--accent);display:flex;align-items:center;gap:8px}
+.ex-head{border-bottom:2px solid var(--accent);padding-bottom:10px}
+.ex-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+.question{font-size:18px;color:var(--g2);margin:0}
+.viz{background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px);background-size:12px 12px;border-radius:4px;padding:10px;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.viz svg{width:100%;height:auto;display:block;direction:ltr}
+.readout{font-size:18px;line-height:1.6;margin:14px 2px 6px;min-height:3.2em}
+.readout b{color:var(--accent)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:10px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:3px;transition:background .2s}
+.ctl label{font-size:15px;color:var(--g2)}
+.ctl .sym{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent);direction:ltr;min-width:22px;text-align:center}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;direction:ltr;min-width:52px;text-align:left}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl.hl,.hlbg{background:var(--marker)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions .btn{font-size:15px;padding:8px 14px}
+/* סיפור */
+.story{background:color-mix(in srgb,var(--accent) 7%,var(--bg));border-radius:4px;padding:14px 16px 16px;margin-bottom:12px;display:grid;gap:10px}
+.who{display:flex;gap:12px;align-items:center}
+.who .av{width:52px;height:52px;flex:none;border-radius:50%;background:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.who .av svg{width:30px;height:30px}
+.who p{margin:0;font-size:16px;color:var(--g2)}
+.who b{color:var(--ink)}
+.chaps{display:flex;gap:6px;flex-wrap:wrap}
+.chap{border:0;background:var(--bg);box-shadow:var(--shadow);border-radius:3px;padding:6px 11px;font:inherit;font-size:14px;color:var(--g2);cursor:pointer;display:flex;gap:6px;align-items:center}
+.chap .k{font-family:var(--serif);font-size:16px;color:var(--accent)}
+.chap[aria-current="true"]{background:var(--sel);color:var(--bg)}
+.chap[aria-current="true"] .k{color:var(--bg)}
+.chapText{font-size:19px;line-height:1.6;margin:0;min-height:3.2em}
+.chapText b{color:var(--accent)}
+.chapNav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chapNav .btn{font-size:15px;padding:7px 14px;white-space:nowrap;flex:none}
+.chapNav small{color:var(--g3);font-size:13px}
+.rule{background:var(--marker);border-radius:4px;padding:12px 14px;font-family:var(--serif);font-size:24px;line-height:1.35}
+.rule small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--g2);margin-bottom:4px}
+/* מצבים */
+.modes{display:flex;flex:none;background:var(--paper);border-radius:3px;padding:3px;gap:3px;box-shadow:var(--shadow)}
+.mode{border:0;background:transparent;border-radius:2px;padding:5px 10px;font:inherit;font-size:14px;color:var(--g2);cursor:pointer;white-space:nowrap}
+.mode[aria-pressed="true"]{background:var(--sel);color:var(--bg)}
+.challenge{margin-top:14px;padding:12px 14px;border-radius:4px;background:var(--paper);display:grid;gap:6px}
+.challenge h4{margin:0;font-size:13px;letter-spacing:.08em;color:var(--g2);font-weight:600;display:flex;gap:8px;align-items:center}
+.challenge p{margin:0;font-size:17px}
+.challenge .st{font-weight:600;font-size:15px;color:var(--g2)}
+.challenge.done{background:color-mix(in srgb,var(--c-area) 16%,var(--bg))}
+.challenge.done .st{color:var(--c-area)}
+.challenge .hintb{justify-self:start;border:0;background:var(--bg);box-shadow:var(--shadow);border-radius:3px;padding:4px 10px;font:inherit;font-size:14px;color:var(--g2);cursor:pointer}
+.tab .solved{width:7px;height:7px;border-radius:50%;background:var(--c-area);flex:none}
+.guess{font-family:var(--serif);font-size:1.1em}
+body.present .label .sec{display:none}
+body.present .label .sec.keep{display:block}
+body.present .chapText{font-size:clamp(22px,2.4vw,30px);line-height:1.5}
+body.present .readout{font-size:21px}
+body.present .ex-head h2{font-size:clamp(34px,4.6vw,52px)}
+body.present .rule{font-size:30px}
+body.present .classq{font-size:26px}
+body.present #challenge,body.present .chapNav small{display:none}
+/* תווית קיר */
+.label{background:var(--bg);min-width:0;display:grid;gap:18px;padding-top:6px}
+.sec h3{font-size:13px;letter-spacing:.08em;color:var(--g2);font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;letter-spacing:.04em;font-weight:600;padding:1px 7px;border-radius:2px;background:var(--paper);color:var(--g2)}
+.formula{font-family:var(--serif);font-size:28px;direction:ltr;text-align:right;line-height:1.4;padding:12px 14px;background:color-mix(in srgb,var(--accent) 6%,var(--bg));border-radius:4px;overflow-x:auto}
+.formula [data-sym]{font-style:italic;color:var(--accent);cursor:help;padding:0 2px;border-radius:2px;transition:background .2s}
+.formula [data-sym].hl{background:var(--marker)}
+.formula .op{color:var(--g3);font-style:normal}
+.formula sup{font-size:.6em}
+.legend{font-size:14px;color:var(--g2);margin-top:6px;display:grid;gap:2px}
+.legend span{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:17px}
+.sec p{margin:0}
+.insight{background:var(--marker);padding:1px 4px}
+.where{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.where li{padding-right:14px;position:relative}
+.where li::before{content:"";position:absolute;right:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.classq{font-family:var(--serif);font-size:20px;line-height:1.45;border-right:3px solid var(--accent);padding-right:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.nav .btn{font-size:15px;padding:8px 14px}
+/* SVG */
+.axis{stroke:var(--g3);stroke-width:1}
+.gridl{stroke:var(--line);stroke-width:1}
+.tick{fill:var(--g2);font:12px var(--sans)}
+.alabel{fill:var(--g2);font:13px var(--sans)}
+.accent{stroke:var(--accent)}
+.fillA{fill:var(--accent)}
+.svgtxt{fill:var(--ink);font:13px var(--sans)}
+.hlsvg{filter:drop-shadow(0 0 4px var(--marker)) drop-shadow(0 0 2px var(--marker))}
+footer{color:var(--g3);font-size:13px;padding-block:18px 26px}
+@media (max-width:600px){.tick,.alabel,.svgtxt{font-size:19px}}
+@media (max-width:900px){
+  .bar .wrap{flex-wrap:wrap;row-gap:6px}
+  .tabs{order:3;flex-basis:100%}
+  .modes{margin-inline-start:auto}
+  .exhibit .wrap,#intro .wrap{grid-template-columns:1fr}
+  .appname{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <button class="logo" id="logoBtn" aria-label="כריכה" title="כריכה">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20 C 8 20, 10 4, 21 4"/><path d="M3 20 H21" opacity=".45"/><circle cx="12.3" cy="11.2" r="1.6" fill="currentColor"/></svg>
+  </button>
+  <a class="appname" href="#intro">מתמטיקה מבפנים</a>
+  <nav class="tabs" id="tabs" aria-label="מושגים"></nav>
+  <div class="modes" role="group" aria-label="מצב"><button class="mode" data-mode="present" title="למורה מול כיתה: טקסט גדול, ונחשו לפני שחושפים">הצגה</button><button class="mode" data-mode="explore" title="לנער לבד: אתגר בכל מוצג">חקירה</button></div>
+</div></header>
+
+<main id="main">
+  <section id="cover" data-view="cover">
+    <canvas id="coverArt" aria-hidden="true"></canvas>
+    <div class="coverText">
+      <div class="eyebrow">מתמטיקה מבפנים</div>
+      <h1>המתמטיקה היא לא תרגיל.<br>היא דרך לראות.</h1>
+      <p class="poem" id="poem" aria-live="off"><span id="poemLine">כל דרך מתחילה בכלל פשוט: מה שנכנס, יוצא.</span><small id="poemName">פונקציה</small></p>
+      <p class="vision">קו אחד, שש צורות, שישה סיפורים. <mark>מזיזים את העולם, ורואים את הנוסחה מתעוררת.</mark></p>
+      <div class="btnrow">
+        <button class="btn" data-go="intro">להיכנס</button>
+        <button class="btn ghost" data-go="fn">ישר לסיפור הראשון</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro" data-view="intro" hidden><div class="wrap">
+    <div>
+      <div class="eyebrow">למה ואיך</div>
+      <h2>בבית הספר לומדים את המתכון. כאן טועמים את המנה.</h2>
+      <p>נוסחה היא <b>משפט על העולם</b>, שנכתב בקיצור.</p>
+      <p>כל מושג הוא <b>סיפור קצר על דמות</b> שנתקעה מול החלטה: מונית בלילה, מניה מבר המצווה, כיתה עם ימי הולדת. ארבעה פרקים: המצב, ההפתעה, הרעיון, ואיך משתמשים בזה מחר בבוקר.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><span><b>שאלה.</b> כל מוצג נפתח בשאלה שנער באמת שואל.</span></li>
+        <li><span class="n">2</span><span><b>סיפור.</b> כל פרק מזיז את הגרף בעצמו, ורואים את התופעה לפני הנוסחה.</span></li>
+        <li><span class="n">3</span><span><b>נוסחה.</b> מעבירים עכבר על אות בנוסחה, והידית שלה נדלקת.</span></li>
+        <li><span class="n">4</span><span><b>שאלה לכיתה.</b> משפט אחד שאפשר לזרוק לשולחן ולפתוח דיון.</span></li>
+      </ol>
+      <p style="color:var(--g2)">המפה מימין מראה שהמושגים הם משפחה אחת. לחיצה על מושג פותחת אותו.</p>
+    </div>
+    <div class="mapbox">
+      <svg id="cmap" viewBox="0 0 620 370" role="img" aria-label="מפת הקשרים בין המושגים"></svg>
+      <div class="cap">הקווים הם הקשרים. למשל: ריבית דריבית היא אחוז שחוזר על עצמו, ולכן אחוזים מובילים לגדילה מעריכית.</div>
+    </div>
+  </div></section>
+
+  <section class="exhibit" id="exhibit" data-view="exhibit" hidden><div class="wrap">
+    <div class="stage">
+      <div class="ex-head">
+        <div class="eyebrow" id="exEyebrow"></div>
+        <h2 id="exTitle"></h2>
+        <p class="question" id="exQuestion"></p>
+      </div>
+      <div class="story" id="story">
+        <div class="who"><div class="av" id="avatar"></div><p id="who"></p></div>
+        <div class="chaps" id="chaps" role="tablist" aria-label="פרקי הסיפור"></div>
+        <p class="chapText" id="chapText" aria-live="polite"></p>
+        <div class="chapNav"><small>כל פרק מזיז את הגרף בעצמו. אחר כך אפשר לשחק בידיות.</small><button class="btn" id="chapNext"></button></div>
+      </div>
+      <div class="viz"><svg id="viz" viewBox="0 0 600 360" role="img"></svg></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <div class="controls" id="controls"></div>
+      <div class="actions" id="actions"></div>
+      <div class="challenge" id="challenge"></div>
+    </div>
+    <aside class="label">
+      <div class="rule"><small>כלל אצבע לחיים</small><span id="rule"></span></div>
+      <div class="sec"><h3>הנוסחה <span class="tag">עובדה</span></h3>
+        <div class="formula" id="formula"></div>
+        <div class="legend" id="legend"></div></div>
+      <div class="sec"><h3>מה באמת קורה</h3><p id="storyT"></p></div>
+      <div class="sec"><h3>מה בית הספר מדלג עליו <span class="tag">פרשנות</span></h3><p id="skip"></p></div>
+      <div class="sec"><h3>איפה תפגשו את זה</h3><ul class="where" id="where"></ul></div>
+      <div class="sec keep"><h3>שאלה לכיתה</h3><p class="classq" id="classq"></p></div>
+      <div class="nav"><button class="btn ghost" id="prevBtn"></button><button class="btn ghost" id="nextBtn"></button></div>
+    </aside>
+  </div></section>
+</main>
+<footer class="wrap">אב טיפוס. המספרים בדוגמאות הם המחשה, והנוסחאות מדויקות.</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=(x,d=0)=>Number(x).toLocaleString("he-IL",{minimumFractionDigits:d,maximumFractionDigits:d});
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,cls="tick",anchor="middle",extra={}){const t=el("text",{x,y,class:cls,"text-anchor":anchor,...extra},parent);t.textContent=s;return t}
+
+/* מערכת צירים */
+function axes(svg,o){
+  svg.innerHTML="";
+  const W=600,H=360,m={l:62,r:18,t:16,b:44};
+  const X=x=>m.l+(x-o.x0)/(o.x1-o.x0)*(W-m.l-m.r);
+  const Y=y=>H-m.b-(y-o.y0)/(o.y1-o.y0)*(H-m.t-m.b);
+  const g=el("g",{},svg);
+  (o.xt||[]).forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:Y(o.y0),y2:Y(o.y1),class:"gridl"},g);txt(g,X(v),H-m.b+18,o.xf?o.xf(v):fmt(v))});
+  (o.yt||[]).forEach(v=>{el("line",{x1:X(o.x0),x2:X(o.x1),y1:Y(v),y2:Y(v),class:"gridl"},g);txt(g,m.l-8,Y(v)+4,o.yf?o.yf(v):fmt(v),"tick","end")});
+  el("line",{x1:X(o.x0),x2:X(o.x1),y1:Y(o.y0),y2:Y(o.y0),class:"axis"},g);
+  el("line",{x1:X(o.x0),x2:X(o.x0),y1:Y(o.y0),y2:Y(o.y1),class:"axis"},g);
+  txt(g,(m.l+W-m.r)/2,H-6,o.xl||"","alabel");
+  txt(g,14,(m.t+H-m.b)/2,o.yl||"","alabel","middle",{transform:`rotate(-90 14 ${(m.t+H-m.b)/2})`});
+  return {X,Y,g,W,H,m};
+}
+function path(pts){return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("")}
+function ticks(a,b,n){const s=(b-a)/n,out=[];for(let i=0;i<=n;i++)out.push(+(a+s*i).toFixed(6));return out}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+
+/* אייקונים קוויים */
+const IC={
+ fn:'<path d="M3 20 L21 5"/><circle cx="12" cy="12.5" r="1.8"/>',
+ slope:'<path d="M3 19 C9 19,11 6,21 5"/><path d="M6 15 L18 7" stroke-dasharray="2 2"/>',
+ area:'<path d="M3 19 C8 6,15 6,21 19"/><path d="M6 19 V12 M10 19 V8.5 M14 19 V8.5 M18 19 V13"/>',
+ pct:'<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5 L5 19"/>',
+ exp:'<path d="M3 20 C12 20,16 15,20 3"/><path d="M3 20 L20 12" opacity=".5"/>',
+ prob:'<rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/>'
+};
+const icon=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||"currentColor"}" stroke-width="1.6" stroke-linecap="round">${IC[k]}</svg>`;
+
+/* ---------- המוצגים ---------- */
+const EX=[];
+
+/* 1. פונקציה */
+EX.push({id:"fn",challenge:{q:"כש-b הוא 4.5, מצאו מחיר פתיחה שבו נקודת ההחלטה נמצאת בדיוק ב-10 ק״מ.",hint:"הגבול הוא מחיר הפתיחה חלקי ההפרש בין המחירים לק״מ, כאן 2.",check:v=>v.b===4.5&&v.a===20},who:"<b>נועה, בת 16,</b> חוזרת ממסיבה בלילה ובוחרת בין שתי אפליקציות מוניות.",
+ rule:"מחיר קבוע גבוה משתלם רק כשמשתמשים הרבה.",
+ chapters:[
+  {t:"המצב",text:"מונית א׳: <b>12 ₪ פתיחה</b> ועוד 4.5 ₪ לק״מ. מונית ב׳: בלי פתיחה, אבל <b>6.5 ₪ לק״מ</b>. המסיבה במרחק 3 ק״מ. ב׳ זולה יותר.",set:{a:12,b:4.5,x:3}},
+  {t:"ההפתעה",text:"בשבוע הבא המסיבה רחוקה, <b>15 ק״מ</b>. אותה החלטה? לא. עכשיו דווקא מונית א׳, עם הפתיחה, זולה ב-18 ₪.",set:{a:12,b:4.5,x:15}},
+  {t:"הרעיון",text:"כל חברה היא <b>כלל</b>: מרחק נכנס, מחיר יוצא. זו פונקציה. הקו הוא כל הנסיעות האפשריות, והחיתוך ב-<b>6 ק״מ</b> הוא הגבול שבו ההחלטה מתהפכת.",set:{a:12,b:4.5,x:6}},
+  {t:"איך משתמשים",text:"לא מחשבים כל פעם מחדש. מוצאים פעם אחת את נקודת החיתוך: <b>קצר, בלי פתיחה. ארוך, עם פתיחה.</b> כך בוחרים גם חבילת סלולר ומנוי לחדר כושר. נסו להזיז את מחיר הפתיחה ולראות איך הגבול זז.",set:{a:20,b:4.5,x:14}}],
+ name:"פונקציה",color:"--c-fn",
+ title:"פונקציה היא מכונה שהופכת כמות לכמות",
+ question:"איזו מונית זולה יותר: זו עם מחיר פתיחה, או זו בלי?",
+ formula:`<span data-sym="y">y</span> <span class="op">=</span> <span data-sym="a">a</span> <span class="op">+</span> <span data-sym="b">b</span><span class="op">·</span><span data-sym="x">x</span>`,
+ legend:[["y","המחיר לתשלום"],["a","מחיר הפתיחה, משלמים גם על אפס ק״מ"],["b","כמה מוסיף כל ק״מ: זה השיפוע"],["x","אורך הנסיעה"]],
+ story:"מונית א׳ גובה מחיר פתיחה ומחיר לכל ק״מ. מונית ב׳ בלי פתיחה, אבל יקרה יותר לכל ק״מ. כל נסיעה היא נקודה על הקו, והקו כולו הוא כל הנסיעות האפשריות בבת אחת.",
+ skip:"<span class='insight'>הגרף הוא לא ציור של נוסחה. הוא טבלת כל התשובות לכל השאלות.</span> נקודת החיתוך היא המקום שבו ההחלטה מתהפכת.",
+ where:["השוואת חבילות סלולר: מחיר קבוע מול תשלום לפי שימוש","מחיר הובלה, חשמל, מים: קבוע ועוד משתנה","מתכון לכמות אנשים: כמות לאדם כפול מספר אנשים"],
+ classq:"אם שתי חברות זולות באותה מידה בנסיעה של 6 ק״מ, מי זולה בנסיעה של 20 ק״מ, ולמה לא צריך לחשב כדי לדעת?",
+ controls:[{id:"a",sym:"a",label:"מחיר פתיחה",min:0,max:30,step:1,val:12,unit:"₪"},{id:"b",sym:"b",label:"מחיר לק״מ, מונית א׳",min:1,max:10,step:.5,val:4.5,unit:"₪"},{id:"x",sym:"x",label:"אורך הנסיעה",min:0,max:30,step:.5,val:12,unit:"ק״מ"}],
+ render(s,svg){
+  const B=6.5;const ymax=250;
+  const {X,Y,g}=axes(svg,{x0:0,x1:30,y0:0,y1:ymax,xt:ticks(0,30,6),yt:ticks(0,ymax,5),xl:"אורך הנסיעה (ק״מ)",yl:"מחיר (₪)"});
+  const A=x=>s.a+s.b*x, Bf=x=>B*x;
+  el("path",{d:path([[X(0),Y(Bf(0))],[X(30),Y(Math.min(Bf(30),ymax))]]),stroke:css("--g3"),"stroke-width":2,"stroke-dasharray":"6 5",fill:"none"},g);
+  const xe=Math.min(30,(ymax-s.a)/s.b);
+  el("path",{d:path([[X(0),Y(A(0))],[X(xe),Y(A(xe))]]),class:"accent","stroke-width":3,fill:"none","data-sym":"b"},g);
+  el("circle",{cx:X(0),cy:Y(s.a),r:5,class:"fillA","data-sym":"a"},g);
+  txt(g,X(30)-4,Y(Math.min(Bf(30),ymax))+16,"מונית ב׳: 6.5 ₪ לק״מ","alabel","end");
+  let cross=null; if(s.b<B){cross=s.a/(B-s.b); if(cross<=30){el("circle",{cx:X(cross),cy:Y(A(cross)),r:6,fill:"none",stroke:css("--ink"),"stroke-width":1.5},g);txt(g,X(cross),Y(A(cross))-12,"כאן ההחלטה מתהפכת","svgtxt")}}
+  const yx=A(s.x);
+  el("line",{x1:X(s.x),x2:X(s.x),y1:Y(0),y2:Y(Math.min(yx,ymax)),stroke:css("--g3"),"stroke-dasharray":"3 3","data-sym":"x"},g);
+  el("line",{x1:X(0),x2:X(s.x),y1:Y(Math.min(yx,ymax)),y2:Y(Math.min(yx,ymax)),stroke:css("--g3"),"stroke-dasharray":"3 3","data-sym":"y"},g);
+  el("circle",{cx:X(s.x),cy:Y(Math.min(yx,ymax)),r:7,class:"fillA","data-sym":"y"},g);
+  const by=Bf(s.x), win = yx<by?"א׳ זולה יותר":yx>by?"ב׳ זולה יותר":"שתיהן שוות";
+  return `נסיעה של <b>${fmt(s.x,1)} ק״מ</b> במונית א׳: ${fmt(s.a)} + ${fmt(s.b,1)}×${fmt(s.x,1)} = <b>${fmt(yx,1)} ₪</b>. במונית ב׳: ${fmt(by,1)} ₪. <b>${win}</b>.`+(cross!==null&&cross<=30?` מעל <b>${fmt(cross,1)} ק״מ</b> מונית א׳ משתלמת.`:s.b>=B?" מונית א׳ יקרה לכל ק״מ, ולכן לעולם לא תשתלם.":"");
+ }});
+
+/* 2. שיפוע ונגזרת */
+const S=t=>{const u=t/10;return 10*(3*u*u-2*u*u*u)};          /* ק״מ */
+const V=t=>{const u=t/10;return 6*u-6*u*u};                    /* ק״מ לדקה */
+EX.push({id:"slope",challenge:{q:"מצאו רגע שבו המכונית נוסעת כ-54 קמ״ש, עם מרווח קטן מ-0.2 דקות.",hint:"יש שני רגעים כאלה: אחד בהאצה ואחד בבלימה.",check:v=>v.dt<.2&&Math.abs(V(v.t)*60-54)<2},who:"<b>איתי</b> נוסע עם אבא לסבתא, עשר דקות נסיעה. אבא שואל: מתי נסענו הכי מהר?",
+ rule:"נגזרת: כמה מהר זה משתנה, ברגע הזה.",
+ chapters:[
+  {t:"המצב",text:"הגרף הוא יומן הנסיעה: איפה המכונית בכל דקה. בהתחלה העקומה שטוחה, כי יוצאים מהחניה לאט.",set:{t:1,dt:2}},
+  {t:"הממוצע",text:"בין דקה 3 לדקה 6 עברו <b>4.3 ק״מ</b>, כלומר <b>86 קמ״ש</b> בממוצע. אבל מד המהירות לא עמד על 86 כל הזמן. הממוצע מסתיר את מה שקרה בדרך.",set:{t:3,dt:3}},
+  {t:"הזום",text:"מכווצים את המרווח לשנייה אחת. הקו הצבעוני נצמד לעקומה, ו<b>שני המחוגים נפגשים</b>. זו הנגזרת: שיפוע של זום אינסופי.",set:{t:3,dt:.05}},
+  {t:"איך משתמשים",text:"מתי נסענו הכי מהר? איפה שהעקומה <b>הכי תלולה</b>, בדקה 5: <b>90 קמ״ש</b>. כך קוראים כל גרף בחדשות: לא רק כמה, אלא כמה מהר זה משתנה עכשיו.",set:{t:5,dt:.05}}],
+ name:"נגזרת",color:"--c-slope",
+ title:"נגזרת היא מהירות ברגע אחד",
+ question:"מד המהירות מראה 90. אבל איך אפשר למדוד מהירות ברגע, כשאין זמן בכלל?",
+ formula:`<span data-sym="v">v</span> <span class="op">=</span> <span data-sym="ds">Δs</span> <span class="op">/</span> <span data-sym="dt">Δt</span> <span class="op">&nbsp;→&nbsp;</span> <span data-sym="v">ds/dt</span>`,
+ legend:[["Δs","הדרך שעברת במרווח"],["Δt","אורך המרווח בזמן"],["v","המהירות: השיפוע של הגרף"],["ds/dt","מה ש-Δs/Δt שואף אליו כשהמרווח מתכווץ"]],
+ story:"הגרף מראה איפה המכונית בכל דקה. קו בין שתי נקודות נותן מהירות ממוצעת. כשמכווצים את המרווח, הקו נצמד לעקומה, ומה שנשאר הוא המהירות ברגע אחד.",
+ skip:"<span class='insight'>נגזרת היא לא כלל גזירה של חזקות. היא שיפוע של זום אינסופי.</span> כל עקומה, כשמתקרבים מספיק, נראית ישרה.",
+ where:["מד המהירות במכונית","קצב עליית מחיר: לא כמה עולה, אלא כמה מהר זה משתנה","קצב הלב: פעימות לדקה, ברגע הזה"],
+ classq:"אם בחצי השעה הראשונה נסעת 45 ק״מ, האם היה רגע שבו מד המהירות הראה בדיוק 90?",
+ controls:[{id:"t",sym:"t",label:"הרגע הנבחר",min:0.5,max:9.5,step:.1,val:3,unit:"דק׳"},{id:"dt",sym:"Δt",hl:"dt",label:"גודל המרווח",min:.05,max:5,step:.05,val:3,unit:"דק׳"}],
+ render(s,svg){
+  const {X,Y,g}=axes(svg,{x0:0,x1:10,y0:0,y1:10,xt:ticks(0,10,10),yt:ticks(0,10,5),xl:"זמן (דקות)",yl:"מרחק מהבית (ק״מ)"});
+  const pts=[];for(let t=0;t<=10.001;t+=.1)pts.push([X(t),Y(S(t))]);
+  el("path",{d:path(pts),stroke:css("--g2"),"stroke-width":2.5,fill:"none"},g);
+  const t0=s.t,t1=Math.min(10,s.t+s.dt),d=t1-t0;
+  const m=(S(t1)-S(t0))/d, mi=V(t0);
+  const ext=(t,mm)=>[[X(t-2.5),Y(S(t)-2.5*mm)],[X(t+2.5),Y(S(t)+2.5*mm)]];
+  el("path",{d:path(ext(t0,mi)),stroke:css("--ink"),"stroke-width":1.2,"stroke-dasharray":"4 4",fill:"none","data-sym":"v"},g);
+  el("path",{d:path([[X(t0-1),Y(S(t0)-m)],[X(t1+1),Y(S(t1)+m)]]),class:"accent","stroke-width":2.5,fill:"none"},g);
+  el("line",{x1:X(t0),x2:X(t1),y1:Y(S(t0)),y2:Y(S(t0)),stroke:css("--accent"),"stroke-width":2,"data-sym":"dt"},g);
+  el("line",{x1:X(t1),x2:X(t1),y1:Y(S(t0)),y2:Y(S(t1)),stroke:css("--accent"),"stroke-width":2,"data-sym":"ds"},g);
+  el("circle",{cx:X(t0),cy:Y(S(t0)),r:6,class:"fillA"},g);el("circle",{cx:X(t1),cy:Y(S(t1)),r:4,class:"fillA"},g);
+  /* מד מהירות */
+  const cx=150,cy=96,R=58; const ang=v=>Math.PI*(1-v/120);
+  el("path",{d:`M${cx-R},${cy} A${R},${R} 0 0 1 ${cx+R},${cy}`,stroke:css("--line"),"stroke-width":8,fill:"none"},g);
+  [0,30,60,90,120].forEach(v=>txt(g,cx+(R+14)*Math.cos(ang(v)),cy-(R+14)*Math.sin(ang(v))+4,v));
+  const needle=(v,c,w)=>el("line",{x1:cx,y1:cy,x2:cx+(R-8)*Math.cos(ang(v)),y2:cy-(R-8)*Math.sin(ang(v)),stroke:c,"stroke-width":w,"stroke-linecap":"round"},g);
+  needle(Math.min(120,m*60),css("--accent"),3);needle(Math.min(120,mi*60),css("--ink"),1.3);
+  txt(g,cx,cy+18,"קמ״ש","alabel");
+  return `בין דקה <b>${fmt(t0,1)}</b> לדקה <b>${fmt(t1,1)}</b> עברת <b>${fmt(S(t1)-S(t0),2)} ק״מ</b>, כלומר <b>${fmt(m*60)} קמ״ש</b> בממוצע. המהירות ברגע עצמו: <b>${fmt(mi*60)} קמ״ש</b>. `+(d<.3?"המרווח כמעט אפס, ושני המחוגים כמעט נוגעים.":"כווצו את המרווח, ותראו את המחוג הצבעוני מתקרב לשחור.");
+ }});
+
+/* 3. שטח מתחת לגרף */
+EX.push({id:"area",challenge:{q:"על כל הנסיעה (10 דקות), מה המספר הקטן ביותר של פרוסות שבו הטעות קטנה מ-0.1 ק״מ?",hint:"הכפלת מספר הפרוסות מקטינה את הטעות בערך פי ארבעה.",check:v=>{if(v.T!==10)return false;const e=n=>{let s=0,d=10/n;for(let i=0;i<n;i++)s+=V(i*d)*d;return Math.abs(S(10)-s)};return e(v.n)<.1&&e(v.n-1)>=.1}},who:"באמצע הנסיעה <b>המפה בטלפון של איתי נכבתה.</b> נשאר רק מד המהירות. כמה ק״מ כבר עברו?",
+ rule:"אינטגרל: סך הכול, מתוך קצב.",
+ chapters:[
+  {t:"המצב",text:"יש רק מהירות לאורך הזמן. מהירות כפול זמן זה דרך, אבל המהירות כל הזמן משתנה. ניחוש גס, מלבן אחד, טועה ב-<b>10 ק״מ</b>.",set:{T:10,n:1}},
+  {t:"פורסים",text:"חותכים את הנסיעה ל-<b>6 פרוסות</b>. בכל פרוסה מניחים שהמהירות קבועה, ומחברים את המלבנים. הטעות כבר פחות מק״מ.",set:{T:10,n:6}},
+  {t:"הרעיון",text:"<b>60 פרוסות</b>: המלבנים כמעט קווים, והטעות כמעט נעלמת. מה שנשאר הוא <b>השטח מתחת לגרף</b>, וזו הדרך.",set:{T:10,n:60}},
+  {t:"איך משתמשים",text:"כל פעם שיש <b>קצב</b> ורוצים <b>סך הכול</b>: חשמל (קילוואט כפול שעות), מים (ליטר לדקה כפול דקות), כסף (משכורת לשעה כפול שעות). עצרו את הנסיעה בדקה 4 וראו כמה עברו עד אז.",set:{T:4,n:40}}],
+ name:"אינטגרל",color:"--c-area",
+ title:"אינטגרל הוא לחבר הרבה רגעים קטנים",
+ question:"יש לך רק את מד המהירות, בלי מפה. איך תדע כמה ק״מ נסעת?",
+ formula:`<span data-sym="s">s</span> <span class="op">≈</span> <span class="op">Σ</span> <span data-sym="v">v</span><span class="op">·</span><span data-sym="dt">Δt</span> <span class="op">&nbsp;→&nbsp;</span> <span class="op">∫</span><span data-sym="v">v</span> <span data-sym="dt">dt</span>`,
+ legend:[["v","המהירות בכל רגע: גובה המלבן"],["Δt","פרוסת זמן קטנה: רוחב המלבן"],["s","הדרך: סכום כל השטחים"]],
+ story:"מהירות כפול זמן היא דרך. אם המהירות משתנה, חותכים את הזמן לפרוסות, מניחים שבכל פרוסה המהירות קבועה, ומחברים. ככל שהפרוסות דקות יותר, הסכום מדויק יותר.",
+ skip:"<span class='insight'>נגזרת ואינטגרל הם אותו סיפור בשני כיוונים.</span> מהמקום למהירות גוזרים, ומהמהירות חזרה למקום מחברים.",
+ where:["מונה הק״מ ברכב מחבר מהירויות לאורך הזמן","חשבון החשמל: הספק לאורך שעות","כמה מים זרמו: קצב זרימה כפול זמן"],
+ classq:"אם מכפילים את מספר המלבנים, האם הטעות קטנה בחצי? נסו ובדקו.",
+ controls:[{id:"T",sym:"T",label:"עד איזו דקה",min:1,max:10,step:.1,val:10,unit:"דק׳"},{id:"n",sym:"n",hl:"dt",label:"מספר פרוסות",min:1,max:60,step:1,val:6,unit:""}],
+ render(s,svg){
+  const {X,Y,g}=axes(svg,{x0:0,x1:10,y0:0,y1:100,xt:ticks(0,10,10),yt:ticks(0,100,5),xl:"זמן (דקות)",yl:"מהירות (קמ״ש)"});
+  const vk=t=>V(t)*60; const n=s.n,dt=s.T/n; let sum=0;
+  for(let i=0;i<n;i++){const t=i*dt,h=vk(t);sum+=V(t)*dt;
+    el("rect",{x:X(t),y:Y(h),width:Math.max(0,X(t+dt)-X(t)-(n<40?1:0)),height:Y(0)-Y(h),class:"fillA","fill-opacity":.28,"data-sym":"dt"},g);}
+  const pts=[];for(let t=0;t<=10.001;t+=.1)pts.push([X(t),Y(vk(t))]);
+  el("path",{d:path(pts),stroke:css("--g2"),"stroke-width":2.5,fill:"none","data-sym":"v"},g);
+  el("line",{x1:X(s.T),x2:X(s.T),y1:Y(0),y2:Y(100),stroke:css("--ink"),"stroke-dasharray":"3 3"},g);
+  const exact=S(s.T),err=Math.abs(exact-sum);
+  return `<b>${n}</b> פרוסות: הסכום הוא <b>${fmt(sum,3)} ק״מ</b>. הדרך האמיתית: <b>${fmt(exact,3)} ק״מ</b>. הטעות: <b>${fmt(err,3)}</b> ק״מ`+(n>=40?". הפרוסות כבר כמעט קווים, וזה האינטגרל.":".");
+ }});
+
+/* 4. אחוזים */
+EX.push({id:"pct",challenge:{q:"המחיר הוכפל (עלייה של 100%). איזו ירידה מחזירה אותו בדיוק לנקודת ההתחלה?",hint:"זה כפל: 2 כפול משהו צריך לתת 1.",check:v=>v.p===100&&v.q===50},who:"<b>מאיה</b> קנתה מניה ב-100 ₪ מכסף שקיבלה בבת המצווה.",
+ rule:"אחוזים מכפילים, הם לא מתחברים.",
+ chapters:[
+  {t:"עלייה",text:"שבוע ראשון: המניה עלתה <b>50%</b>. עכשיו היא שווה <b>150 ₪</b>. מאיה שמחה.",set:{p:50,q:0,k:1}},
+  {t:"ירידה",text:"שבוע שני: ירידה של <b>50%</b>. מאיה בטוחה שחזרה ל-100. בפועל: <b>75 ₪</b>. הירידה נחשבה מ-150, לא מ-100.",set:{p:50,q:50,k:1}},
+  {t:"הרעיון",text:"זה חוזר שלושה סבבים, ונשארים <b>42 ₪</b>, למרות שכל עלייה ״קוזזה״ בירידה. אחוז הוא תמיד אחוז <b>ממשהו</b>, והמשהו זז.",set:{p:50,q:50,k:3}},
+  {t:"איך משתמשים",text:"לפני מבצע מכפילים: חנות שהעלתה ב-<b>25%</b> ונותנת <b>20%</b> הנחה: 1.25 כפול 0.8 שווה 1. <b>בדיוק אותו מחיר.</b> ה״מבצע״ הוא אפס.",set:{p:25,q:20,k:1}}],
+ name:"אחוזים",color:"--c-pct",
+ title:"אחוז הוא תמיד אחוז ממשהו שמשתנה",
+ question:"המניה עלתה 50% וירדה 50%. חזרת לנקודת ההתחלה, נכון?",
+ formula:`<span data-sym="P">P′</span> <span class="op">=</span> <span data-sym="P">P</span><span class="op">·(1+</span><span data-sym="p">p</span><span class="op">)·(1−</span><span data-sym="q">q</span><span class="op">)</span>`,
+ legend:[["P","הסכום שממנו מחשבים: הוא זז בכל שלב"],["P′","הסכום אחרי סבב אחד"],["p","אחוז העלייה"],["q","אחוז הירידה"]],
+ story:"העלייה מחושבת מ-100, אבל הירידה מחושבת מהסכום החדש, שגדול יותר. לכן אותו אחוז ירידה מוחק יותר שקלים ממה שהעלייה הוסיפה. אחוזים לא מתחברים, הם מוכפלים.",
+ skip:"<span class='insight'>אחוז הוא כפל, לא חיבור.</span> כדי לחזור אחרי עלייה של p צריך ירידה של p/(1+p), ולא של p.",
+ where:["מבצע 20% הנחה על מחיר שהועלה ב-20% לפני כן","תנודות במניות ובקרנות: הפסד של 50% מצריך רווח של 100%","מע״מ: כדי לחלץ מחיר לפני מע״מ לא מורידים 18%, אלא מחלקים ב-1.18"],
+ classq:"חנות מעלה מחיר ב-25% ואז נותנת 20% הנחה. מי הרוויח?",
+ controls:[{id:"p",sym:"p",label:"עלייה",min:0,max:100,step:1,val:50,unit:"%"},{id:"q",sym:"q",label:"ירידה",min:0,max:90,step:1,val:50,unit:"%"},{id:"k",sym:"k",label:"כמה פעמים זה חוזר",min:1,max:8,step:1,val:3,unit:""}],
+ render(s,svg){
+  const p=s.p/100,q=s.q/100,steps=[100];for(let i=0;i<s.k;i++){steps.push(steps.at(-1)*(1+p));steps.push(steps.at(-1)*(1-q))}
+  const ymax=niceMax(Math.max(...steps)*1.1);
+  const {X,Y,g}=axes(svg,{x0:0,x1:steps.length-1,y0:0,y1:ymax,xt:[...Array(steps.length).keys()],yt:ticks(0,ymax,5),xl:"שלב (עלייה, ירידה, עלייה...)",yl:"שווי (₪)"});
+  el("line",{x1:X(0),x2:X(steps.length-1),y1:Y(100),y2:Y(100),stroke:css("--ink"),"stroke-dasharray":"5 4"},g);
+  txt(g,X(steps.length-1),Y(100)-6,"נקודת ההתחלה","alabel","end");
+  el("path",{d:path(steps.map((v,i)=>[X(i),Y(v)])),class:"accent","stroke-width":2.5,fill:"none"},g);
+  steps.forEach((v,i)=>{el("circle",{cx:X(i),cy:Y(v),r:i?4.5:6,class:"fillA","data-sym":i===0?"P":i%2?"p":"q"},g); if(i<=2||i===steps.length-1)txt(g,X(i),Y(v)-10,fmt(v),"svgtxt")});
+  const back=p/(1+p)*100, fin=steps.at(-1);
+  return `100 ₪ עלו ב-<b>${s.p}%</b> ל-<b>${fmt(steps[1])}</b> וירדו ב-<b>${s.q}%</b> ל-<b>${fmt(steps[2])}</b>. אחרי ${s.k} סבבים נשארו <b>${fmt(fin)} ₪</b>. כדי לחזור בדיוק ל-100 אחרי עלייה של ${s.p}%, הירידה צריכה להיות <b>${fmt(back,1)}%</b>.`;
+ }});
+
+/* 5. גדילה מעריכית */
+EX.push({id:"exp",challenge:{q:"עם תוספת של 100 ₪ בשנה, מצאו את אחוז הצמיחה הנמוך ביותר שבו העקומה עוקפת לפני שנה 6.",hint:"נסו בין 8% ל-9%.",check:v=>{if(v.d!==100)return false;const ok=r=>{for(let n=.1;n<6;n+=.05)if(1000*Math.pow(1+r/100,n)>1000+100*n)return true;return false};return ok(v.r)&&!ok(v.r-.5)}},who:"<b>דניאל, בן 16,</b> קיבל 1,000 ₪. קופה בבית ועוד 100 ₪ בכל שנה, או חיסכון של 7% בשנה?",
+ rule:"הזמן הוא המנוע. מתחילים מוקדם.",
+ chapters:[
+  {t:"ההתחלה",text:"אחרי 5 שנים הקופה מובילה: <b>1,500</b> מול <b>1,403</b>. נראה שהחיסכון הוא טעות.",set:{r:7,d:100,n:5}},
+  {t:"העקיפה",text:"בסביבת <b>השנה ה-11</b> העקומה עוקפת את הקו, ולא חוזרת. הרווח של השנה שעברה התחיל להרוויח בעצמו.",set:{r:7,d:100,n:11}},
+  {t:"הסוף",text:"אחרי 40 שנה: <b>5,000</b> בקופה מול כ-<b>15,000</b> בחיסכון. רוב הגידול הגיע ב-10 השנים האחרונות.",set:{r:7,d:100,n:40}},
+  {t:"איך משתמשים",text:"<b>כלל 72:</b> מחלקים 72 באחוז ומקבלים שנים להכפלה. 7%, כ-10 שנים. וזה עובד גם נגדך: חוב בכרטיס אשראי של 24% מוכפל בערך ב-<b>3 שנים</b>.",set:{r:12,d:100,n:20}}],
+ name:"גדילה מעריכית",color:"--c-exp",
+ title:"בגדילה מעריכית, הגידול עצמו גדל",
+ question:"מה עדיף: 100 ₪ נוספים בכל שנה, או 7% בכל שנה?",
+ formula:`<span data-sym="A">A</span> <span class="op">=</span> <span data-sym="P">P</span><span class="op">·(1+</span><span data-sym="r">r</span><span class="op">)</span><sup><span data-sym="n">n</span></sup>`,
+ legend:[["A","הסכום אחרי n שנים"],["P","הסכום ההתחלתי: 1,000 ₪"],["r","אחוז הצמיחה בשנה"],["n","מספר השנים: הוא במעריך, ולכן הוא החזק"]],
+ story:"בגדילה קווית מוסיפים אותו סכום בכל שנה. בגדילה מעריכית מוסיפים אחוז, כלומר הרווח של השנה שעברה מרוויח גם הוא. בהתחלה הקווית מובילה, ואז העקומה עוקפת ולא חוזרת.",
+ skip:"<span class='insight'>רוב הגידול מגיע בסוף.</span> כלל 72: מחלקים 72 באחוז, ומקבלים בערך כמה שנים לוקח להכפיל.",
+ where:["חיסכון וקרן פנסיה: כמה שווה להתחיל בגיל 20 ולא בגיל 30","התפשטות של מגפה או של סרטון ויראלי","חוב בכרטיס אשראי שגדל מעצמו"],
+ classq:"דף נייר בעובי עשירית מילימטר, מקופל 42 פעמים. כמה עבה הוא יהיה? נחשו לפני שמחשבים.",
+ controls:[{id:"r",sym:"r",label:"צמיחה בשנה",min:1,max:15,step:.5,val:7,unit:"%"},{id:"d",sym:"d",label:"תוספת קבועה, בקו הישר",min:20,max:300,step:10,val:100,unit:"₪"},{id:"n",sym:"n",label:"שנים",min:1,max:40,step:1,val:20,unit:""}],
+ render(s,svg){
+  const P=1000,r=s.r/100,E=n=>P*Math.pow(1+r,n),L=n=>P+s.d*n;
+  const ymax=niceMax(Math.max(E(40),L(40)));
+  const {X,Y,g}=axes(svg,{x0:0,x1:40,y0:0,y1:ymax,xt:ticks(0,40,8),yt:ticks(0,ymax,5),xl:"שנים",yl:"סכום (אלפי ₪)",yf:v=>fmt(v/1000,v%1000?1:0)});
+  el("path",{d:path([[X(0),Y(L(0))],[X(40),Y(L(40))]]),stroke:css("--g3"),"stroke-width":2,"stroke-dasharray":"6 5",fill:"none","data-sym":"d"},g);
+  const pts=[];for(let n=0;n<=40;n+=.25)pts.push([X(n),Y(E(n))]);
+  el("path",{d:path(pts),class:"accent","stroke-width":3,fill:"none","data-sym":"r"},g);
+  let cross=null;for(let n=0.1;n<=40;n+=.05){if(E(n)>L(n)){cross=n;break}}
+  if(cross){el("circle",{cx:X(cross),cy:Y(E(cross)),r:6,fill:"none",stroke:css("--ink"),"stroke-width":1.5},g);txt(g,X(cross)+8,Y(E(cross))-10,"העקיפה","svgtxt","start")}
+  el("line",{x1:X(s.n),x2:X(s.n),y1:Y(0),y2:Y(Math.max(E(s.n),L(s.n))),stroke:css("--ink"),"stroke-dasharray":"3 3","data-sym":"n"},g);
+  el("circle",{cx:X(s.n),cy:Y(E(s.n)),r:6,class:"fillA","data-sym":"A"},g);
+  el("circle",{cx:X(s.n),cy:Y(L(s.n)),r:5,fill:css("--g3")},g);
+  const dbl=Math.log(2)/Math.log(1+r);
+  return `אחרי <b>${s.n}</b> שנים: בקו הישר <b>${fmt(L(s.n))} ₪</b>, בעקומה <b>${fmt(E(s.n))} ₪</b>. `+(cross?`העקומה עוקפת בשנה <b>${fmt(cross,1)}</b>. `:"")+`זמן הכפלה: <b>${fmt(dbl,1)}</b> שנים (כלל 72 אומר ${fmt(72/s.r,1)}).`;
+ }});
+
+/* 6. הסתברות */
+const pBday=n=>{let q=1;for(let k=0;k<n;k++)q*=(365-k)/365;return 1-q};
+EX.push({id:"prob",challenge:{q:"מצאו את מספר האנשים הקטן ביותר שבו הסיכוי להתאמה עובר 90%.",hint:"זה פחות ממה שנדמה: בין 40 ל-45.",check:v=>pBday(v.n)>.9&&pBday(v.n-1)<=.9},who:"בכיתה של <b>שירה</b> יש 30 תלמידים. המורה מתערב: ״יש כאן שניים שנולדו באותו יום.״",
+ rule:"סופרים זוגות, לא אנשים.",
+ chapters:[
+  {t:"התחושה",text:"365 ימים ורק 30 אנשים. נדמה שהסיכוי קטן, אולי 8%. שירה בטוחה שהמורה יפסיד.",set:{n:30}},
+  {t:"הזוגות",text:"אבל לא בודקים אנשים, בודקים <b>זוגות</b>: 30 אנשים הם <b>435 זוגות</b>, וכל זוג הוא הזדמנות. הסיכוי: <b>71%</b>. המורה כמעט בטוח מנצח.",set:{n:30}},
+  {t:"הניסוי",text:"לא מאמינים? הגרלנו <b>200 כיתות</b> אמיתיות. ספרו בכמה מהן הייתה התאמה, וראו שהתדירות מתקרבת לנוסחה.",set:{n:30},run:"sim200"},
+  {t:"איך משתמשים",text:"כשהרבה דברים יכולים להתנגש זה בזה, ההתנגשות מגיעה מוקדם. כבר ב-<b>23 אנשים</b> הסיכוי עובר <b>50%</b>. ככה עובדות גם אבטחת סיסמאות וגם ״צירופי מקרים מדהימים״.",set:{n:23}}],
+ name:"הסתברות",color:"--c-prob",
+ title:"הסיכוי נמדד בזוגות, לא באנשים",
+ question:"בכיתה של 30 תלמידים, מה הסיכוי ששניים חוגגים יום הולדת באותו יום?",
+ formula:`<span data-sym="p">P</span> <span class="op">= 1 − </span><span class="op">(365/365)·(364/365)·…·((365−</span><span data-sym="n">n</span><span class="op">+1)/365)</span>`,
+ legend:[["n","מספר האנשים בחדר"],["P","הסיכוי שלפחות שניים חולקים יום הולדת"]],
+ story:"קשה לחשב את הסיכוי שיש התאמה, אז מחשבים את ההפך: שאין אף התאמה. כל אדם חדש צריך לפספס את כל הקודמים. וזה מה שמפתיע: 30 אנשים הם 435 זוגות, וכל זוג הוא הזדמנות.",
+ skip:"<span class='insight'>האינטואיציה סופרת אנשים, והמתמטיקה סופרת זוגות.</span> הסתברות היא מה שקורה כשחוזרים על ניסוי הרבה פעמים, וכפתור ההגרלה מראה את זה.",
+ where:["למה במשחקי מזל ״זה בטוח יקרה לי״ הוא אשליה","בדיקות רפואיות: התוצאה החיובית לא אומרת מה שנדמה","אבטחת סיסמאות: התנגשויות קורות מוקדם ממה שחושבים"],
+ classq:"כמה אנשים צריך בחדר כדי שהסיכוי יעבור 50%? נחשו לפני שמזיזים את הידית.",
+ controls:[{id:"n",sym:"n",label:"אנשים בחדר",min:2,max:70,step:1,val:30,unit:""}],
+ state:{trials:0,hits:0,last:null},
+ actions:[{label:"הגרלת כיתה אחת",run:(ex)=>sim(ex,1)},{label:"הגרלת 200 כיתות",run:(ex)=>sim(ex,200)},{label:"איפוס",run:(ex)=>{ex.state.trials=0;ex.state.hits=0;ex.state.last=null}}],
+ render(s,svg,ex){
+  const {X,Y,g}=axes(svg,{x0:2,x1:70,y0:0,y1:1,xt:[2,10,23,30,40,50,60,70],yt:ticks(0,1,4),xl:"אנשים בחדר",yl:"הסיכוי",yf:v=>fmt(v*100)+"%"});
+  const pts=[];for(let n=2;n<=70;n++)pts.push([X(n),Y(pBday(n))]);
+  el("path",{d:path(pts),class:"accent","stroke-width":2.5,fill:"none"},g);
+  el("line",{x1:X(2),x2:X(70),y1:Y(.5),y2:Y(.5),stroke:css("--g3"),"stroke-dasharray":"4 4"},g);
+  const P=pBday(s.n);
+  el("circle",{cx:X(s.n),cy:Y(P),r:7,class:"fillA","data-sym":"p"},g);
+  el("line",{x1:X(s.n),x2:X(s.n),y1:Y(0),y2:Y(P),stroke:css("--ink"),"stroke-dasharray":"3 3","data-sym":"n"},g);
+  /* לוח שנה מוקטן של ההגרלה האחרונה */
+  const st=ex.state; if(st.n!==s.n){st.trials=0;st.hits=0;st.last=null} const gx=330,gy=200,c=5.2;
+  if(st.last){const cnt=new Array(365).fill(0);st.last.forEach(d=>cnt[d]++);
+    for(let d=0;d<365;d++){const col=d%40,row=Math.floor(d/40);el("rect",{x:gx+col*c*1.2,y:gy+row*c*1.2,width:c,height:c,fill:cnt[d]>1?css("--ink"):cnt[d]?css("--accent"):css("--line")},g)}
+    txt(g,gx,gy-8,"ההגרלה האחרונה: 365 ימים, כל משבצת יום","alabel","start");}
+  const freq=st.trials?st.hits/st.trials:null;
+  return `<b>${s.n}</b> אנשים הם <b>${fmt(s.n*(s.n-1)/2)}</b> זוגות. הסיכוי להתאמה: <b>${fmt(P*100,1)}%</b>.`+(st.trials?` בהגרלות: ב-<b>${fmt(st.hits)}</b> מתוך <b>${fmt(st.trials)}</b> כיתות הייתה התאמה, כלומר <b>${fmt(freq*100,1)}%</b>.`+(st.last?(st.lastHit?" בהגרלה האחרונה: יש התאמה, מסומנת בשחור.":" בהגרלה האחרונה: אין התאמה."):""):" לחצו על הגרלה, ותראו את התדירות מתקרבת לסיכוי.");
+ }});
+function sim(ex,times){const n=ex.vals.n;if(ex.state.n!==n){ex.state.trials=0;ex.state.hits=0;ex.state.n=n}for(let t=0;t<times;t++){const days=[];const seen=new Set();let hit=false;for(let i=0;i<n;i++){const d=Math.floor(Math.random()*365);if(seen.has(d))hit=true;seen.add(d);days.push(d)}ex.state.trials++;if(hit)ex.state.hits++;ex.state.last=days;ex.state.lastHit=hit}}
+
+/* ---------- טאבים ---------- */
+const tabs=$("#tabs");
+function mkTab(id,label,iconHtml){const b=document.createElement("button");b.className="tab";b.dataset.go=id;b.innerHTML=(iconHtml||"")+`<span>${label}</span>`;tabs.appendChild(b);return b}
+mkTab("intro","פתיחה",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>');
+EX.forEach(ex=>{const b=mkTab(ex.id,ex.name,icon(ex.id));b.querySelector("svg").style.color=`var(${ex.color})`});
+
+/* ---------- מפת הקשרים ---------- */
+function drawMap(){
+  const svg=$("#cmap");svg.innerHTML="";
+  const pos={fn:[310,50],slope:[130,180],area:[130,320],pct:[490,180],exp:[310,320],prob:[490,320]};
+  const links=[["fn","slope","שיפוע הקו"],["slope","area","הפוך"],["fn","exp","פונקציה שמכפילה"],["pct","exp","אחוז שחוזר"],["pct","prob","חלק מהשלם"],["fn","pct","כפל בקבוע"]];
+  links.forEach(([a,b,l])=>{const [x1,y1]=pos[a],[x2,y2]=pos[b];el("line",{x1,y1,x2,y2,stroke:css("--g3"),"stroke-width":1.2},svg);
+    const t=txt(svg,(x1+x2)/2,(y1+y2)/2-6,l,"alabel");t.setAttribute("paint-order","stroke");t.setAttribute("stroke",css("--paper"));t.setAttribute("stroke-width","5")});
+  EX.forEach(ex=>{const [x,y]=pos[ex.id];const g=el("g",{class:"node",tabindex:0,role:"button","aria-label":ex.name},svg);
+    el("rect",{x:x-70,y:y-24,width:140,height:48,rx:3,fill:css("--bg"),style:"filter:drop-shadow(0 1px 3px rgba(0,0,0,.12))"},g);
+    el("circle",{cx:x+52,cy:y,r:6,fill:css(ex.color)},g);
+    txt(g,x-6,y+6,ex.name,"svgtxt","middle",{style:"font-size:16px"});
+    g.addEventListener("click",()=>go(ex.id));g.addEventListener("keydown",e=>{if(e.key==="Enter")go(ex.id)})});
+}
+
+/* ---------- מוצג ---------- */
+let cur=null;
+let mode="explore";try{mode=localStorage.getItem("mivfnim-mode")||"explore"}catch(e){}
+let solved={};try{solved=JSON.parse(localStorage.getItem("mivfnim-solved")||"{}")}catch(e){}
+function setMode(m){mode=m;document.body.classList.toggle("present",m==="present");
+  document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
+  try{localStorage.setItem("mivfnim-mode",m)}catch(e){}
+  if(cur){cur.hidden=(m==="present");buildChaps(cur);draw()}}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+function markTabs(){tabs.querySelectorAll(".tab").forEach(t=>{const has=t.querySelector(".solved");if(solved[t.dataset.go]&&!has){const d=document.createElement("span");d.className="solved";d.title="האתגר נפתר";t.appendChild(d)}})}
+function openExhibit(ex){
+  cur=ex; if(!ex.vals){ex.vals=Object.fromEntries(ex.controls.map(c=>[c.id,c.val]));Object.assign(ex.vals,ex.chapters[0].set||{});}
+  document.documentElement.style.setProperty("--accent",`var(${ex.color})`);
+  $("#exEyebrow").innerHTML=icon(ex.id).replace("<svg",'<svg width="18" height="18"')+`<span>מוצג ${EX.indexOf(ex)+1} מתוך ${EX.length}: ${ex.name}</span>`;
+  $("#exTitle").textContent=ex.title;$("#exQuestion").textContent=ex.question;
+  $("#formula").innerHTML=ex.formula;
+  $("#legend").innerHTML=ex.legend.map(([s,t])=>`<div><span>${s}</span> ${t}</div>`).join("");
+  $("#storyT").textContent=ex.story;$("#skip").innerHTML=ex.skip;
+  $("#where").innerHTML=ex.where.map(w=>`<li>${w}</li>`).join("");
+  $("#classq").textContent=ex.classq;
+  $("#avatar").innerHTML=icon(ex.id,`var(${ex.color})`);$("#who").innerHTML=ex.who;$("#rule").textContent=ex.rule;
+  ex.chap=ex.chap||0; buildChaps(ex);
+  const box=$("#controls");box.innerHTML="";
+  ex.controls.forEach(c=>{const d=document.createElement("div");d.className="ctl";d.dataset.sym=c.hl||c.sym;
+    d.innerHTML=`<span class="sym">${c.sym}</span><label for="c_${ex.id}_${c.id}">${c.label}</label><output id="o_${ex.id}_${c.id}"></output><input type="range" id="c_${ex.id}_${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${ex.vals[c.id]}">`;
+    const inp=d.querySelector("input"),out=d.querySelector("output");
+    const show=()=>{out.textContent=fmt(ex.vals[c.id],c.step<1?(c.step<.1?2:1):0)+(c.unit?" "+c.unit:"")};
+    inp.addEventListener("input",()=>{ex.vals[c.id]=+inp.value;show();draw()});inp.addEventListener("sync",show);show();box.appendChild(d)});
+  const act=$("#actions");act.innerHTML="";
+  (ex.actions||[]).forEach((a,i)=>{const b=document.createElement("button");b.className="btn"+(i?" ghost":"");b.textContent=a.label;b.addEventListener("click",()=>{a.run(ex);draw()});act.appendChild(b)});
+  const i=EX.indexOf(ex),prev=EX[(i-1+EX.length)%EX.length],next=EX[(i+1)%EX.length];
+  $("#prevBtn").textContent="הקודם: "+prev.name;$("#prevBtn").onclick=()=>go(prev.id);
+  $("#nextBtn").textContent="הבא: "+next.name;$("#nextBtn").onclick=()=>go(next.id);
+  $("#viz").setAttribute("aria-label",ex.title);
+  draw();
+}
+function buildChaps(ex){
+  const c=$("#chaps");c.innerHTML="";
+  ex.chapters.forEach((ch,i)=>{const b=document.createElement("button");b.className="chap";b.setAttribute("role","tab");
+    b.innerHTML=`<span class="k">${i+1}</span>${ch.t}`;b.setAttribute("aria-current",String(i===ex.chap));b.onclick=()=>{ex.hidden=(mode==="present");playChap(ex,i)};c.appendChild(b)});
+  const last=ex.chap===ex.chapters.length-1;
+  if(mode==="present"&&ex.hidden){
+    $("#chapText").innerHTML=`<span class="guess">${ex.chapters[ex.chap].t}: מה לדעתכם יקרה? נחשו בקול, ורק אז חושפים.</span>`;
+    $("#chapNext").textContent="גלו";$("#chapNext").onclick=()=>{ex.hidden=false;playChap(ex,ex.chap,true)};return;}
+  $("#chapText").innerHTML=ex.chapters[ex.chap].text;
+  $("#chapNext").textContent=last?(mode==="present"?"לשאלה לכיתה":"עכשיו אתם: שחקו בידיות"):"הפרק הבא";
+  $("#chapNext").onclick=()=>{ if(last){mode==="present"?document.querySelector(".classq").scrollIntoView({behavior:"smooth",block:"center"}):document.querySelector("#controls input")?.focus()} else {ex.hidden=(mode==="present");playChap(ex,ex.chap+1)}};
+}
+function playChap(ex,i,reveal){
+  ex.chap=i;const ch=ex.chapters[i];
+  if(mode==="present"&&!reveal&&ex.hidden){buildChaps(ex);return}
+  Object.assign(ex.vals,ch.set||{});
+  if(ch.run==="sim200"){ex.state.trials=0;ex.state.hits=0;sim(ex,200)}
+  ex.controls.forEach(c=>{const inp=$(`#c_${ex.id}_${c.id}`);if(inp){inp.value=ex.vals[c.id];inp.dispatchEvent(new Event("sync"))}});
+  buildChaps(ex);draw();
+}
+function draw(){ if(!cur)return; $("#readout").innerHTML=cur.render(cur.vals,$("#viz"),cur);
+  const c=cur.challenge,box=$("#challenge"),ok=c.check(cur.vals);
+  if(ok&&!solved[cur.id]){solved[cur.id]=1;try{localStorage.setItem("mivfnim-solved",JSON.stringify(solved))}catch(e){};markTabs()}
+  box.classList.toggle("done",ok);
+  box.innerHTML=`<h4>אתגר <span class="tag">${Object.keys(solved).length} מתוך ${EX.length} נפתרו</span></h4><p>${c.q}</p><div class="st">${ok?"מצאתם. זה בדיוק זה.":"עוד לא. הזיזו את הידיות."}</div>`+(ok?"":`<button class="hintb" id="hintb">רמז</button><p id="hintt" hidden style="color:var(--g2);font-size:15px">${c.hint}</p>`);
+  const hb=$("#hintb");if(hb)hb.onclick=()=>{$("#hintt").hidden=false;hb.hidden=true};
+}
+
+/* הדלקה: אות בנוסחה, ידית, ואלמנט בגרף */
+function setHL(sym,on){
+  document.querySelectorAll("#exhibit [data-sym]").forEach(e=>{if(e.dataset.sym===sym||e.getAttribute("data-sym")===sym){
+    if(e instanceof SVGElement)e.classList.toggle("hlsvg",on);else e.classList.toggle("hl",on)}});
+}
+$("#exhibit").addEventListener("pointerover",e=>{const t=e.target.closest("[data-sym]");if(t&&!(t instanceof SVGElement))setHL(t.dataset.sym,true)});
+$("#exhibit").addEventListener("pointerout",e=>{const t=e.target.closest("[data-sym]");if(t&&!(t instanceof SVGElement))setHL(t.dataset.sym,false)});
+
+/* ---------- ניווט ---------- */
+function go(id){ if(location.hash!=="#"+id)location.hash=id; else route(); }
+function route(){
+  const id=(location.hash||"#cover").slice(1);
+  const ex=EX.find(e=>e.id===id);
+  const view=ex?"exhibit":(id==="intro"?"intro":"cover");
+  document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==view);
+  tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current",String(t.dataset.go===id)));
+  if(ex)openExhibit(ex); else document.documentElement.style.setProperty("--accent","var(--c-fn)");
+  if(view==="intro")drawMap();
+  if(view==="cover")startCover(); else stopCover();
+  window.scrollTo(0,0);
+  try{localStorage.setItem("mivfnim-last",id)}catch(e){}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.closest("#cmap"))go(b.dataset.go)});
+$("#logoBtn").addEventListener("click",()=>go("cover"));
+window.addEventListener("hashchange",route);
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>route());
+
+/* ---------- אמנות הכריכה: שש עקומות שנכתבות לאט ---------- */
+let raf=null;
+const POEM=[["כל דרך מתחילה בכלל פשוט: מה שנכנס, יוצא.","פונקציה"],["המהירות היא סוד שהרגע מספר לעקומה.","נגזרת"],["הדרך כולה היא סכום של רגעים קטנים.","אינטגרל"],["מה שעולה ויורד, לא חוזר אותו דבר.","אחוזים"],["מה שגדל מעצמו, מגיע בסוף.","גדילה מעריכית"],["גם למקרה יש סדר, כשסופרים זוגות.","הסתברות"]];
+const ZZ=[100,150,75,112,56,84,42];
+const SHAPES=[x=>.15+.6*x, x=>.12+.72*(3*x*x-2*x*x*x), x=>.12+.72*4*x*(1-x),
+  x=>{const i=Math.min(5,Math.floor(x*6)),f=x*6-i;return .1+.7*((ZZ[i]+(ZZ[i+1]-ZZ[i])*f)-40)/115},
+  x=>.1+.78*(Math.exp(3.2*x)-1)/(Math.exp(3.2)-1), x=>.1+.78*pBday(Math.round(2+68*x))];
+function startCover(){
+  const cv=$("#coverArt"),ctx=cv.getContext("2d");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cols=EX.map(e=>css(e.color));const t0=performance.now();let shown=-1;
+  const hex=c=>{const m=c.match(/[0-9a-f]{2}/gi);return m?m.map(h=>parseInt(h,16)):[80,80,80]};
+  function frame(now){
+    const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const T=reduce?0:Math.max(0,(now-t0)/1000),per=4.2,k=Math.floor(T/per)%6,ph=(T%per)/per;
+    const m=ph<.62?0:(ph-.62)/.38,e=m*m*(3-2*m),k2=(k+1)%6;
+    const X=x=>w*.04+x*w*.92,Y=y=>h*.92-y*h*.84;
+    SHAPES.forEach((f,i)=>{ctx.beginPath();ctx.strokeStyle=cols[i];ctx.globalAlpha=.08;ctx.lineWidth=1;
+      for(let x=0;x<=1.0001;x+=.005){const px=X(x),py=Y(f(x));x?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()});
+    const a=hex(cols[k]),b=hex(cols[k2]),c=a.map((v,i)=>Math.round(v+(b[i]-v)*e));
+    ctx.globalAlpha=.75;ctx.strokeStyle=`rgb(${c})`;ctx.lineWidth=2.6;ctx.beginPath();
+    for(let x=0;x<=1.0001;x+=.004){const y=SHAPES[k](x)*(1-e)+SHAPES[k2](x)*e;const px=X(x),py=Y(y);x?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+    const dx=reduce?.5:(T%per)/per,dy=SHAPES[k](dx)*(1-e)+SHAPES[k2](dx)*e;
+    ctx.globalAlpha=1;ctx.fillStyle=`rgb(${c})`;ctx.beginPath();ctx.arc(X(dx),Y(dy),4.5,0,7);ctx.fill();
+    const now_k=e>.5?k2:k;
+    if(now_k!==shown){shown=now_k;const pe=$("#poem");pe.style.opacity=0;
+      setTimeout(()=>{$("#poemLine").textContent=POEM[now_k][0];$("#poemName").textContent=POEM[now_k][1];pe.style.setProperty("--poemc",cols[now_k]);pe.style.opacity=1},reduce?0:300)}
+    if(!reduce)raf=requestAnimationFrame(frame);
+  }
+  stopCover();raf=requestAnimationFrame(frame);
+}
+function stopCover(){if(raf)cancelAnimationFrame(raf);raf=null}
+
+window.MATH_EXHIBITS=EX;
+setMode(mode);markTabs();
+route();
+})();
+</script>
+
+</body>
+</html>
