@@ -42,7 +42,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tab{border:0;background:var(--paper);box-shadow:var(--shadow);border-radius:3px;padding:6px 12px;font:inherit;font-size:15px;color:var(--g2);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .tab svg{width:16px;height:16px;flex:none}
 .tab:hover{color:var(--ink)}
-.tab[aria-current="true"]{background:var(--sel);color:var(--bg)}
+.tab[aria-current="true"]{background:var(--tc,var(--sel));color:#fff}
+.tab[aria-current="true"] svg{color:#fff!important}
 .tab .dot{width:8px;height:8px;border-radius:50%;flex:none}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* כריכה */
@@ -74,19 +75,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .node{cursor:pointer}
 .node:hover rect{filter:brightness(1.06)}
 /* מוצג */
-.exhibit .wrap{padding-block:22px 40px;display:grid;grid-template-columns:1.618fr 1fr;gap:28px;align-items:start}
+.exhibit .wrap{padding-block:30px 56px;display:grid;grid-template-columns:1.618fr 1fr;gap:44px;align-items:start}
 .stage{min-width:0}
-.ex-head{margin-bottom:12px}
+.ex-head{margin-bottom:20px}
 .ex-head .eyebrow{color:var(--accent);display:flex;align-items:center;gap:8px}
-.ex-head{border-bottom:2px solid var(--accent);padding-bottom:10px}
+.ex-head{background:color-mix(in srgb,var(--accent) 13%,var(--bg));border-radius:4px;padding:18px 20px 16px;border-bottom:3px solid var(--accent)}
+.ex-head h2{color:color-mix(in srgb,var(--accent) 55%,var(--ink))}
 .ex-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:4px 0 6px;text-wrap:balance}
 .question{font-size:18px;color:var(--g2);margin:0}
 .viz{background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px);background-size:12px 12px;border-radius:4px;padding:10px;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
 .viz svg{width:100%;height:auto;display:block;direction:ltr}
-.readout{font-size:18px;line-height:1.6;margin:14px 2px 6px;min-height:3.2em}
+.readout{font-size:18px;line-height:1.65;margin:20px 2px 8px;min-height:3.2em}
 .readout b{color:var(--accent)}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:10px}
-.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:3px;transition:background .2s}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px;margin-top:18px}
+.ctl{background:color-mix(in srgb,var(--accent) 5%,var(--bg));display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:3px;transition:background .2s}
 .ctl label{font-size:15px;color:var(--g2)}
 .ctl .sym{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent);direction:ltr;min-width:22px;text-align:center}
 .ctl output{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;direction:ltr;min-width:52px;text-align:left}
@@ -95,7 +97,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .actions .btn{font-size:15px;padding:8px 14px}
 /* סיפור */
-.story{background:color-mix(in srgb,var(--accent) 7%,var(--bg));border-radius:4px;padding:14px 16px 16px;margin-bottom:12px;display:grid;gap:10px}
+.story{margin-bottom:20px!important;padding:18px 20px 20px!important;gap:14px!important;background:color-mix(in srgb,var(--accent) 9%,var(--bg));border-radius:4px;padding:14px 16px 16px;margin-bottom:12px;display:grid;gap:10px}
 .who{display:flex;gap:12px;align-items:center}
 .who .av{width:52px;height:52px;flex:none;border-radius:50%;background:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 2px var(--accent),var(--shadow)}
 .who .av svg{width:30px;height:30px}
@@ -104,12 +106,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .chaps{display:flex;gap:6px;flex-wrap:wrap}
 .chap{border:0;background:var(--bg);box-shadow:var(--shadow);border-radius:3px;padding:6px 11px;font:inherit;font-size:14px;color:var(--g2);cursor:pointer;display:flex;gap:6px;align-items:center}
 .chap .k{font-family:var(--serif);font-size:16px;color:var(--accent)}
-.chap[aria-current="true"]{background:var(--sel);color:var(--bg)}
+.chap[aria-current="true"]{background:var(--accent);color:#fff}
 .chap[aria-current="true"] .k{color:var(--bg)}
 .chapText{font-size:19px;line-height:1.6;margin:0;min-height:3.2em}
 .chapText b{color:var(--accent)}
 .chapNav{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chapNav .btn{font-size:15px;padding:7px 14px;white-space:nowrap;flex:none}
+.chapNav .btn{background:var(--accent);color:#fff;font-size:15px;padding:7px 14px;white-space:nowrap;flex:none}
 .chapNav small{color:var(--g3);font-size:13px}
 .rule{background:var(--marker);border-radius:4px;padding:12px 14px;font-family:var(--serif);font-size:24px;line-height:1.35}
 .rule small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--g2);margin-bottom:4px}
@@ -121,6 +123,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .challenge h4{margin:0;font-size:13px;letter-spacing:.08em;color:var(--g2);font-weight:600;display:flex;gap:8px;align-items:center}
 .challenge p{margin:0;font-size:17px}
 .challenge .st{font-weight:600;font-size:15px;color:var(--g2)}
+.hintrow{display:flex;gap:8px}
+.hintt{color:var(--g2);font-size:15px}
+.ansb{margin-top:10px;border:0;background:var(--accent);color:#fff;box-shadow:var(--shadow);border-radius:3px;padding:7px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ans{margin-top:10px;padding:10px 12px;border-radius:3px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));font-size:17px;line-height:1.55}
+.fold summary{cursor:pointer;font-size:13px;letter-spacing:.08em;color:var(--g2);font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;padding:4px 0}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"";width:7px;height:7px;border-left:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(45deg);transition:transform .2s;margin-left:2px}
+.fold[open] summary::before{transform:rotate(-45deg)}
+.fold[open] summary{margin-bottom:6px}
+.fold.mini{margin-top:6px}
 .challenge.done{background:color-mix(in srgb,var(--c-area) 16%,var(--bg))}
 .challenge.done .st{color:var(--c-area)}
 .challenge .hintb{justify-self:start;border:0;background:var(--bg);box-shadow:var(--shadow);border-radius:3px;padding:4px 10px;font:inherit;font-size:14px;color:var(--g2);cursor:pointer}
@@ -135,7 +147,7 @@ body.present .rule{font-size:30px}
 body.present .classq{font-size:26px}
 body.present #challenge,body.present .chapNav small{display:none}
 /* תווית קיר */
-.label{background:var(--bg);min-width:0;display:grid;gap:18px;padding-top:6px}
+.label{background:var(--bg);min-width:0;display:grid;gap:24px;padding-top:6px}
 .sec h3{font-size:13px;letter-spacing:.08em;color:var(--g2);font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:8px}
 .tag{font-size:11px;letter-spacing:.04em;font-weight:600;padding:1px 7px;border-radius:2px;background:var(--paper);color:var(--g2)}
 .formula{font-family:var(--serif);font-size:28px;direction:ltr;text-align:right;line-height:1.4;padding:12px 14px;background:color-mix(in srgb,var(--accent) 6%,var(--bg));border-radius:4px;overflow-x:auto}
@@ -149,7 +161,7 @@ body.present #challenge,body.present .chapNav small{display:none}
 .insight{background:var(--marker);padding:1px 4px}
 .where{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .where li{padding-right:14px;position:relative}
-.where li::before{content:"";position:absolute;right:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.where li::before{width:7px;height:7px;content:"";position:absolute;right:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .classq{font-family:var(--serif);font-size:20px;line-height:1.45;border-right:3px solid var(--accent);padding-right:12px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
 .nav .btn{font-size:15px;padding:8px 14px}
@@ -243,11 +255,11 @@ footer{color:var(--g3);font-size:13px;padding-block:18px 26px}
       <div class="rule"><small>כלל אצבע לחיים</small><span id="rule"></span></div>
       <div class="sec"><h3>הנוסחה <span class="tag">עובדה</span></h3>
         <div class="formula" id="formula"></div>
-        <div class="legend" id="legend"></div></div>
-      <div class="sec"><h3>מה באמת קורה</h3><p id="storyT"></p></div>
-      <div class="sec"><h3>מה בית הספר מדלג עליו <span class="tag">פרשנות</span></h3><p id="skip"></p></div>
-      <div class="sec"><h3>איפה תפגשו את זה</h3><ul class="where" id="where"></ul></div>
-      <div class="sec keep"><h3>שאלה לכיתה</h3><p class="classq" id="classq"></p></div>
+        <details class="fold mini"><summary>מה כל אות אומרת</summary><div class="legend" id="legend"></div></details></div>
+      <details class="sec fold"><summary>מה באמת קורה</summary><p id="storyT"></p></details>
+      <details class="sec fold" open><summary>מה בית הספר מדלג עליו <span class="tag">פרשנות</span></summary><p id="skip"></p></details>
+      <details class="sec fold"><summary>איפה תפגשו את זה</summary><ul class="where" id="where"></ul></details>
+      <div class="sec keep"><h3>שאלה לכיתה</h3><p class="classq" id="classq"></p><button class="ansb" id="classAnsB">תשובה</button><div class="ans" id="classAns" hidden></div></div>
       <div class="nav"><button class="btn ghost" id="prevBtn"></button><button class="btn ghost" id="nextBtn"></button></div>
     </aside>
   </div></section>
@@ -297,7 +309,8 @@ const icon=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||"currentCol
 const EX=[];
 
 /* 1. פונקציה */
-EX.push({id:"fn",challenge:{q:"כש-b הוא 4.5, מצאו מחיר פתיחה שבו נקודת ההחלטה נמצאת בדיוק ב-10 ק״מ.",hint:"הגבול הוא מחיר הפתיחה חלקי ההפרש בין המחירים לק״מ, כאן 2.",check:v=>v.b===4.5&&v.a===20},who:"<b>נועה, בת 16,</b> חוזרת ממסיבה בלילה ובוחרת בין שתי אפליקציות מוניות.",
+EX.push({id:"fn",classa:{text:"מונית א׳. אחרי 6 ק״מ הקו שלה נמוך יותר, וכל ק״מ נוסף רק מגדיל את הפער, כי השיפוע שלה קטן יותר. ב-20 ק״מ: 102 ₪ מול 130 ₪.",set:{a:12,b:4.5,x:20}},
+ challenge:{answer:{text:"מחיר פתיחה של 20 ₪. הגבול הוא 20 חלקי 2 (ההפרש בין 6.5 ל-4.5), כלומר 10 ק״מ.",set:{a:20,b:4.5,x:10}},q:"כש-b הוא 4.5, מצאו מחיר פתיחה שבו נקודת ההחלטה נמצאת בדיוק ב-10 ק״מ.",hint:"הגבול הוא מחיר הפתיחה חלקי ההפרש בין המחירים לק״מ, כאן 2.",check:v=>v.b===4.5&&v.a===20},who:"<b>נועה, בת 16,</b> חוזרת ממסיבה בלילה ובוחרת בין שתי אפליקציות מוניות.",
  rule:"מחיר קבוע גבוה משתלם רק כשמשתמשים הרבה.",
  chapters:[
   {t:"המצב",text:"מונית א׳: <b>12 ₪ פתיחה</b> ועוד 4.5 ₪ לק״מ. מונית ב׳: בלי פתיחה, אבל <b>6.5 ₪ לק״מ</b>. המסיבה במרחק 3 ק״מ. ב׳ זולה יותר.",set:{a:12,b:4.5,x:3}},
@@ -335,7 +348,8 @@ EX.push({id:"fn",challenge:{q:"כש-b הוא 4.5, מצאו מחיר פתיחה �
 /* 2. שיפוע ונגזרת */
 const S=t=>{const u=t/10;return 10*(3*u*u-2*u*u*u)};          /* ק״מ */
 const V=t=>{const u=t/10;return 6*u-6*u*u};                    /* ק״מ לדקה */
-EX.push({id:"slope",challenge:{q:"מצאו רגע שבו המכונית נוסעת כ-54 קמ״ש, עם מרווח קטן מ-0.2 דקות.",hint:"יש שני רגעים כאלה: אחד בהאצה ואחד בבלימה.",check:v=>v.dt<.2&&Math.abs(V(v.t)*60-54)<2},who:"<b>איתי</b> נוסע עם אבא לסבתא, עשר דקות נסיעה. אבא שואל: מתי נסענו הכי מהר?",
+EX.push({id:"slope",classa:{text:"כן. בגרף: הממוצע בין דקה 3 לדקה 6 הוא 86 קמ״ש. ברגע 3 המהירות 76, וברגע 5 היא 90. בדרך מ-76 ל-90 היא חייבת לעבור דרך 86. אותו היגיון אומר שבנסיעה עם ממוצע 90 היה רגע של 90 בדיוק.",set:{t:3,dt:3}},
+ challenge:{answer:{text:"בערך בדקה 1.8, כשהמכונית מאיצה. יש עוד רגע כזה בדקה 8.2, כשהיא בולמת.",set:{t:1.8,dt:.05}},q:"מצאו רגע שבו המכונית נוסעת כ-54 קמ״ש, עם מרווח קטן מ-0.2 דקות.",hint:"יש שני רגעים כאלה: אחד בהאצה ואחד בבלימה.",check:v=>v.dt<.2&&Math.abs(V(v.t)*60-54)<2},who:"<b>איתי</b> נוסע עם אבא לסבתא, עשר דקות נסיעה. אבא שואל: מתי נסענו הכי מהר?",
  rule:"נגזרת: כמה מהר זה משתנה, ברגע הזה.",
  chapters:[
   {t:"המצב",text:"הגרף הוא יומן הנסיעה: איפה המכונית בכל דקה. בהתחלה העקומה שטוחה, כי יוצאים מהחניה לאט.",set:{t:1,dt:2}},
@@ -375,7 +389,8 @@ EX.push({id:"slope",challenge:{q:"מצאו רגע שבו המכונית נוסע
  }});
 
 /* 3. שטח מתחת לגרף */
-EX.push({id:"area",challenge:{q:"על כל הנסיעה (10 דקות), מה המספר הקטן ביותר של פרוסות שבו הטעות קטנה מ-0.1 ק״מ?",hint:"הכפלת מספר הפרוסות מקטינה את הטעות בערך פי ארבעה.",check:v=>{if(v.T!==10)return false;const e=n=>{let s=0,d=10/n;for(let i=0;i<n;i++)s+=V(i*d)*d;return Math.abs(S(10)-s)};return e(v.n)<.1&&e(v.n-1)>=.1}},who:"באמצע הנסיעה <b>המפה בטלפון של איתי נכבתה.</b> נשאר רק מד המהירות. כמה ק״מ כבר עברו?",
+EX.push({id:"area",classa:{text:"לא, היא קטנה פי ארבעה. ב-6 פרוסות הטעות 0.278 ק״מ, וב-12 פרוסות 0.069 ק״מ. הטעות תלויה בריבוע רוחב הפרוסה.",set:{T:10,n:12}},
+ challenge:{answer:{text:"11 פרוסות. ב-10 הטעות עדיין 0.1 ק״מ בדיוק, וב-11 היא 0.083.",set:{T:10,n:11}},q:"על כל הנסיעה (10 דקות), מה המספר הקטן ביותר של פרוסות שבו הטעות קטנה מ-0.1 ק״מ?",hint:"הכפלת מספר הפרוסות מקטינה את הטעות בערך פי ארבעה.",check:v=>{if(v.T!==10)return false;const e=n=>{let s=0,d=10/n;for(let i=0;i<n;i++)s+=V(i*d)*d;return Math.abs(S(10)-s)};return e(v.n)<.1&&e(v.n-1)>=.1}},who:"באמצע הנסיעה <b>המפה בטלפון של איתי נכבתה.</b> נשאר רק מד המהירות. כמה ק״מ כבר עברו?",
  rule:"אינטגרל: סך הכול, מתוך קצב.",
  chapters:[
   {t:"המצב",text:"יש רק מהירות לאורך הזמן. מהירות כפול זמן זה דרך, אבל המהירות כל הזמן משתנה. ניחוש גס, מלבן אחד, טועה ב-<b>10 ק״מ</b>.",set:{T:10,n:1}},
@@ -405,7 +420,8 @@ EX.push({id:"area",challenge:{q:"על כל הנסיעה (10 דקות), מה המ
  }});
 
 /* 4. אחוזים */
-EX.push({id:"pct",challenge:{q:"המחיר הוכפל (עלייה של 100%). איזו ירידה מחזירה אותו בדיוק לנקודת ההתחלה?",hint:"זה כפל: 2 כפול משהו צריך לתת 1.",check:v=>v.p===100&&v.q===50},who:"<b>מאיה</b> קנתה מניה ב-100 ₪ מכסף שקיבלה בבת המצווה.",
+EX.push({id:"pct",classa:{text:"אף אחד. 1.25 כפול 0.8 שווה בדיוק 1, והמחיר חזר לאותו מקום. ה״מבצע״ מחזיר רק את מה שהועלה.",set:{p:25,q:20,k:1}},
+ challenge:{answer:{text:"ירידה של 50%. כפל: 2 כפול 0.5 שווה 1.",set:{p:100,q:50,k:1}},q:"המחיר הוכפל (עלייה של 100%). איזו ירידה מחזירה אותו בדיוק לנקודת ההתחלה?",hint:"זה כפל: 2 כפול משהו צריך לתת 1.",check:v=>v.p===100&&v.q===50},who:"<b>מאיה</b> קנתה מניה ב-100 ₪ מכסף שקיבלה בבת המצווה.",
  rule:"אחוזים מכפילים, הם לא מתחברים.",
  chapters:[
   {t:"עלייה",text:"שבוע ראשון: המניה עלתה <b>50%</b>. עכשיו היא שווה <b>150 ₪</b>. מאיה שמחה.",set:{p:50,q:0,k:1}},
@@ -435,7 +451,8 @@ EX.push({id:"pct",challenge:{q:"המחיר הוכפל (עלייה של 100%). א
  }});
 
 /* 5. גדילה מעריכית */
-EX.push({id:"exp",challenge:{q:"עם תוספת של 100 ₪ בשנה, מצאו את אחוז הצמיחה הנמוך ביותר שבו העקומה עוקפת לפני שנה 6.",hint:"נסו בין 8% ל-9%.",check:v=>{if(v.d!==100)return false;const ok=r=>{for(let n=.1;n<6;n+=.05)if(1000*Math.pow(1+r/100,n)>1000+100*n)return true;return false};return ok(v.r)&&!ok(v.r-.5)}},who:"<b>דניאל, בן 16,</b> קיבל 1,000 ₪. קופה בבית ועוד 100 ₪ בכל שנה, או חיסכון של 7% בשנה?",
+EX.push({id:"exp",classa:{text:"כ-440,000 ק״מ, יותר מהמרחק לירח. כל קיפול מכפיל את העובי: 0.1 מ״מ כפול 2 בחזקת 42. הגרף בצמיחה של 15% מראה את אותה תופעה: בסוף הקו כמעט אנכי.",set:{r:15,d:100,n:40}},
+ challenge:{answer:{text:"8.5%. ב-8% העקומה עוקפת רק אחרי שנה 6.",set:{r:8.5,d:100,n:6}},q:"עם תוספת של 100 ₪ בשנה, מצאו את אחוז הצמיחה הנמוך ביותר שבו העקומה עוקפת לפני שנה 6.",hint:"נסו בין 8% ל-9%.",check:v=>{if(v.d!==100)return false;const ok=r=>{for(let n=.1;n<6;n+=.05)if(1000*Math.pow(1+r/100,n)>1000+100*n)return true;return false};return ok(v.r)&&!ok(v.r-.5)}},who:"<b>דניאל, בן 16,</b> קיבל 1,000 ₪. קופה בבית ועוד 100 ₪ בכל שנה, או חיסכון של 7% בשנה?",
  rule:"הזמן הוא המנוע. מתחילים מוקדם.",
  chapters:[
   {t:"ההתחלה",text:"אחרי 5 שנים הקופה מובילה: <b>1,500</b> מול <b>1,403</b>. נראה שהחיסכון הוא טעות.",set:{r:7,d:100,n:5}},
@@ -470,7 +487,8 @@ EX.push({id:"exp",challenge:{q:"עם תוספת של 100 ₪ בשנה, מצאו 
 
 /* 6. הסתברות */
 const pBday=n=>{let q=1;for(let k=0;k<n;k++)q*=(365-k)/365;return 1-q};
-EX.push({id:"prob",challenge:{q:"מצאו את מספר האנשים הקטן ביותר שבו הסיכוי להתאמה עובר 90%.",hint:"זה פחות ממה שנדמה: בין 40 ל-45.",check:v=>pBday(v.n)>.9&&pBday(v.n-1)<=.9},who:"בכיתה של <b>שירה</b> יש 30 תלמידים. המורה מתערב: ״יש כאן שניים שנולדו באותו יום.״",
+EX.push({id:"prob",classa:{text:"23 אנשים. שם הסיכוי עובר ל-50.7%, כי 23 אנשים הם כבר 253 זוגות.",set:{n:23}},
+ challenge:{answer:{text:"41 אנשים: 90.3%. ב-40 הסיכוי עוד 89.1%.",set:{n:41}},q:"מצאו את מספר האנשים הקטן ביותר שבו הסיכוי להתאמה עובר 90%.",hint:"זה פחות ממה שנדמה: בין 40 ל-45.",check:v=>pBday(v.n)>.9&&pBday(v.n-1)<=.9},who:"בכיתה של <b>שירה</b> יש 30 תלמידים. המורה מתערב: ״יש כאן שניים שנולדו באותו יום.״",
  rule:"סופרים זוגות, לא אנשים.",
  chapters:[
   {t:"התחושה",text:"365 ימים ורק 30 אנשים. נדמה שהסיכוי קטן, אולי 8%. שירה בטוחה שהמורה יפסיד.",set:{n:30}},
@@ -511,7 +529,7 @@ function sim(ex,times){const n=ex.vals.n;if(ex.state.n!==n){ex.state.trials=0;ex
 const tabs=$("#tabs");
 function mkTab(id,label,iconHtml){const b=document.createElement("button");b.className="tab";b.dataset.go=id;b.innerHTML=(iconHtml||"")+`<span>${label}</span>`;tabs.appendChild(b);return b}
 mkTab("intro","פתיחה",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>');
-EX.forEach(ex=>{const b=mkTab(ex.id,ex.name,icon(ex.id));b.querySelector("svg").style.color=`var(${ex.color})`});
+EX.forEach(ex=>{const b=mkTab(ex.id,ex.name,icon(ex.id));b.querySelector("svg").style.color=`var(${ex.color})`;b.style.setProperty("--tc",`var(${ex.color})`)});
 
 /* ---------- מפת הקשרים ---------- */
 function drawMap(){
@@ -521,7 +539,7 @@ function drawMap(){
   links.forEach(([a,b,l])=>{const [x1,y1]=pos[a],[x2,y2]=pos[b];el("line",{x1,y1,x2,y2,stroke:css("--g3"),"stroke-width":1.2},svg);
     const t=txt(svg,(x1+x2)/2,(y1+y2)/2-6,l,"alabel");t.setAttribute("paint-order","stroke");t.setAttribute("stroke",css("--paper"));t.setAttribute("stroke-width","5")});
   EX.forEach(ex=>{const [x,y]=pos[ex.id];const g=el("g",{class:"node",tabindex:0,role:"button","aria-label":ex.name},svg);
-    el("rect",{x:x-70,y:y-24,width:140,height:48,rx:3,fill:css("--bg"),style:"filter:drop-shadow(0 1px 3px rgba(0,0,0,.12))"},g);
+    el("rect",{x:x-70,y:y-24,width:140,height:48,rx:3,fill:`color-mix(in srgb, ${css(ex.color)} 16%, ${css("--bg")})`,style:"filter:drop-shadow(0 1px 3px rgba(0,0,0,.12))"},g);
     el("circle",{cx:x+52,cy:y,r:6,fill:css(ex.color)},g);
     txt(g,x-6,y+6,ex.name,"svgtxt","middle",{style:"font-size:16px"});
     g.addEventListener("click",()=>go(ex.id));g.addEventListener("keydown",e=>{if(e.key==="Enter")go(ex.id)})});
@@ -547,6 +565,7 @@ function openExhibit(ex){
   $("#storyT").textContent=ex.story;$("#skip").innerHTML=ex.skip;
   $("#where").innerHTML=ex.where.map(w=>`<li>${w}</li>`).join("");
   $("#classq").textContent=ex.classq;
+  wireAnswer($("#classAnsB"),$("#classAns"),ex.classa,ex);
   $("#avatar").innerHTML=icon(ex.id,`var(${ex.color})`);$("#who").innerHTML=ex.who;$("#rule").textContent=ex.rule;
   ex.chap=ex.chap||0; buildChaps(ex);
   const box=$("#controls");box.innerHTML="";
@@ -575,6 +594,16 @@ function buildChaps(ex){
   $("#chapNext").textContent=last?(mode==="present"?"לשאלה לכיתה":"עכשיו אתם: שחקו בידיות"):"הפרק הבא";
   $("#chapNext").onclick=()=>{ if(last){mode==="present"?document.querySelector(".classq").scrollIntoView({behavior:"smooth",block:"center"}):document.querySelector("#controls input")?.focus()} else {ex.hidden=(mode==="present");playChap(ex,ex.chap+1)}};
 }
+function applySet(ex,set){
+  Object.assign(ex.vals,set||{});
+  ex.controls.forEach(c=>{const inp=$(`#c_${ex.id}_${c.id}`);if(inp){inp.value=ex.vals[c.id];inp.dispatchEvent(new Event("sync"))}});
+  draw();
+  if(innerWidth<900)$("#viz").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function wireAnswer(btn,box,ans,ex,onReveal){
+  box.hidden=true;box.innerHTML=ans.text;btn.hidden=false;btn.textContent="תשובה";
+  btn.onclick=()=>{box.hidden=false;btn.hidden=true;if(onReveal)onReveal();applySet(ex,ans.set)};
+}
 function playChap(ex,i,reveal){
   ex.chap=i;const ch=ex.chapters[i];
   if(mode==="present"&&!reveal&&ex.hidden){buildChaps(ex);return}
@@ -585,10 +614,11 @@ function playChap(ex,i,reveal){
 }
 function draw(){ if(!cur)return; $("#readout").innerHTML=cur.render(cur.vals,$("#viz"),cur);
   const c=cur.challenge,box=$("#challenge"),ok=c.check(cur.vals);
-  if(ok&&!solved[cur.id]){solved[cur.id]=1;try{localStorage.setItem("mivfnim-solved",JSON.stringify(solved))}catch(e){};markTabs()}
+  if(ok&&!solved[cur.id]&&!cur.peeked){solved[cur.id]=1;try{localStorage.setItem("mivfnim-solved",JSON.stringify(solved))}catch(e){};markTabs()}
   box.classList.toggle("done",ok);
-  box.innerHTML=`<h4>אתגר <span class="tag">${Object.keys(solved).length} מתוך ${EX.length} נפתרו</span></h4><p>${c.q}</p><div class="st">${ok?"מצאתם. זה בדיוק זה.":"עוד לא. הזיזו את הידיות."}</div>`+(ok?"":`<button class="hintb" id="hintb">רמז</button><p id="hintt" hidden style="color:var(--g2);font-size:15px">${c.hint}</p>`);
+  box.innerHTML=`<h4>אתגר <span class="tag">${Object.keys(solved).length} מתוך ${EX.length} נפתרו</span></h4><p>${c.q}</p><div class="st">${ok?"מצאתם. זה בדיוק זה.":"עוד לא. הזיזו את הידיות."}</div>`+(ok?(cur.peeked?`<div class="ans">${c.answer.text}</div>`:""):`<div class="hintrow"><button class="hintb" id="hintb">רמז</button><button class="hintb" id="chAnsB">תשובה</button></div><p id="hintt" hidden class="hintt">${c.hint}</p>`);
   const hb=$("#hintb");if(hb)hb.onclick=()=>{$("#hintt").hidden=false;hb.hidden=true};
+  const ab=$("#chAnsB");if(ab)ab.onclick=()=>{cur.peeked=true;applySet(cur,c.answer.set)};
 }
 
 /* הדלקה: אות בנוסחה, ידית, ואלמנט בגרף */
@@ -636,10 +666,10 @@ function startCover(){
     const T=reduce?0:Math.max(0,(now-t0)/1000),per=4.2,k=Math.floor(T/per)%6,ph=(T%per)/per;
     const m=ph<.62?0:(ph-.62)/.38,e=m*m*(3-2*m),k2=(k+1)%6;
     const X=x=>w*.04+x*w*.92,Y=y=>h*.92-y*h*.84;
-    SHAPES.forEach((f,i)=>{ctx.beginPath();ctx.strokeStyle=cols[i];ctx.globalAlpha=.08;ctx.lineWidth=1;
+    SHAPES.forEach((f,i)=>{ctx.beginPath();ctx.strokeStyle=cols[i];ctx.globalAlpha=.22;ctx.lineWidth=1.4;
       for(let x=0;x<=1.0001;x+=.005){const px=X(x),py=Y(f(x));x?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()});
     const a=hex(cols[k]),b=hex(cols[k2]),c=a.map((v,i)=>Math.round(v+(b[i]-v)*e));
-    ctx.globalAlpha=.75;ctx.strokeStyle=`rgb(${c})`;ctx.lineWidth=2.6;ctx.beginPath();
+    ctx.globalAlpha=.9;ctx.strokeStyle=`rgb(${c})`;ctx.lineWidth=3.4;ctx.beginPath();
     for(let x=0;x<=1.0001;x+=.004){const y=SHAPES[k](x)*(1-e)+SHAPES[k2](x)*e;const px=X(x),py=Y(y);x?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
     const dx=reduce?.5:(T%per)/per,dy=SHAPES[k](dx)*(1-e)+SHAPES[k2](dx)*e;
     ctx.globalAlpha=1;ctx.fillStyle=`rgb(${c})`;ctx.beginPath();ctx.arc(X(dx),Y(dy),4.5,0,7);ctx.fill();
